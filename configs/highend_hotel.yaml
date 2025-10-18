@@ -1,0 +1,48 @@
+# Reference config for a high-end system (e.g., multi-GPU)
+# Do NOT run on a laptop. Use to demonstrate full assignment-scale settings.
+dataset: hotel
+task: classification
+target: is_canceled
+csv_path: data/raw/hotel_bookings.csv
+model:
+  name: TabularNet
+  numeric_cols:
+  categorical_cols:
+  cat_bucket_sizes: 64
+  hidden_sizes: [512, 256]
+  activation: relu
+  dropout: 0.0
+  norm: none
+  num_classes: 2
+splits_path: data/splits/hotel_splits.json
+seed: 1337
+batch_size: 4096
+num_workers: 4
+val_every_steps: 100
+threshold_val_loss: 0.45
+device: cuda
+part1_ro:
+  last_k_layers: 2
+  max_func_evals: 8000
+  step_scale: 0.02
+  perturbation: gaussian
+  bounds: null
+  rhc: {restarts: 5, plateau: 400, step_cooling: 0.98}
+  sa: {init_temp: 1.0, cooling: 0.995}
+  ga: {population: 60, elite: 2, tournament_k: 3, crossover_rate: 0.6, mutation_rate: 0.1, generations: 150}
+part2_ablate:
+  gradient_eval_budget: 50000
+  lrs: [0.0005, 0.001, 0.002, 0.005]
+  momentums: [0.8, 0.9]
+  betas1: [0.8, 0.9, 0.99]
+  betas2: [0.9, 0.99, 0.999]
+  seeds: [1, 2, 3]
+part3_reg:
+  l2_lambda_grid: [0.0, 1e-6, 1e-5, 1e-4, 1e-3]
+  early_stopping: {patience: 10, min_delta: 1e-4}
+  dropout: {placements: [after_fc0, after_fc1], rates: [0.1, 0.2, 0.3]}
+  label_smoothing: [0.0, 0.05, 0.1]
+  input_noise_std: [0.0, 0.01, 0.02]
+part4:
+  ro_budget_ratio: 0.10
+  interaction_trials: 5

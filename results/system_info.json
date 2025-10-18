@@ -1,0 +1,89 @@
+{
+  "timestamp": "2025-10-17 16:59:14",
+  "hostname": "Ayushs-MacBook-Pro.local",
+  "system": "Darwin",
+  "release": "25.1.0",
+  "version": "Darwin Kernel Version 25.1.0: Sun Oct  5 21:11:18 PDT 2025; root:xnu-12377.40.120~10/RELEASE_ARM64_T6000",
+  "cpu": {
+    "processor": "arm",
+    "architecture": [
+      "64bit",
+      ""
+    ],
+    "machine": "arm64",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "brand_string": "Apple M1 Pro",
+    "logical_cores": 10,
+    "physical_cores": 10,
+    "logical_cores_psutil": 10,
+    "physical_cores_psutil": 10,
+    "cpu_freq": {
+      "current": 3228,
+      "min": 600,
+      "max": 3228
+    },
+    "cpu_percent": 99.5
+  },
+  "memory": {
+    "total_ram_gb": 32.0,
+    "available_ram_gb": 7.6,
+    "used_ram_gb": 9.27,
+    "ram_percent": 76.2,
+    "total_swap_gb": 11.0,
+    "used_swap_gb": 10.59
+  },
+  "gpu": {
+    "torch_cuda_available": false,
+    "torch_mps_available": true,
+    "macos_gpu_info": [
+      {
+        "_name": "Apple M1 Pro",
+        "spdisplays_mtlgpufamilysupport": "spdisplays_metal4",
+        "spdisplays_ndrvs": [
+          {
+            "_name": "Color LCD",
+            "_spdisplays_display-product-id": "a050",
+            "_spdisplays_display-serial-number": "fd626d62",
+            "_spdisplays_display-vendor-id": "610",
+            "_spdisplays_display-week": "0",
+            "_spdisplays_display-year": "0",
+            "_spdisplays_displayID": "1",
+            "_spdisplays_pixels": "3456 x 2234",
+            "_spdisplays_resolution": "1728 x 1117 @ 120.00Hz",
+            "spdisplays_ambient_brightness": "spdisplays_yes",
+            "spdisplays_connection_type": "spdisplays_internal",
+            "spdisplays_display_type": "spdisplays_built-in-liquid-retina-xdr",
+            "spdisplays_main": "spdisplays_yes",
+            "spdisplays_mirror": "spdisplays_off",
+            "spdisplays_online": "spdisplays_yes",
+            "spdisplays_pixelresolution": "spdisplays_3456x2234Retina"
+          }
+        ],
+        "spdisplays_vendor": "sppci_vendor_Apple",
+        "sppci_bus": "spdisplays_builtin",
+        "sppci_cores": "16",
+        "sppci_device_type": "spdisplays_gpu",
+        "sppci_model": "Apple M1 Pro"
+      }
+    ]
+  },
+  "python": {
+    "python_version": "3.10.19 (main, Oct  9 2025, 15:25:03) [Clang 17.0.0 (clang-1700.3.19.1)]",
+    "python_executable": "/Users/ayushojha/Desktop/Georgia Tech/First Semester/CS 7642-001 Machine Learning/Assignments/Final/Cursor/ol_report_scaffold/olreport/bin/python",
+    "torch_version": "2.9.0",
+    "numpy_version": "2.2.6",
+    "pandas_version": "2.3.3",
+    "sklearn_version": "1.7.2",
+    "matplotlib_version": "3.10.7",
+    "platform_python_version": "3.10.19"
+  },
+  "disk": {
+    "total_disk_gb": 460.43,
+    "used_disk_gb": 11.53,
+    "free_disk_gb": 16.34,
+    "disk_percent": 2.5
+  },
+  "performance": {
+    "error": "name 'time' is not defined"
+  }
+}

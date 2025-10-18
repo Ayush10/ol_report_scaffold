@@ -1,0 +1,46 @@
+dataset: hotel
+task: classification
+target: is_canceled
+csv_path: data/raw/hotel_bookings.csv
+model:
+  name: TabularNet
+  numeric_cols:
+  categorical_cols:
+  cat_bucket_sizes: 64
+  hidden_sizes: [128, 64]
+  activation: relu
+  dropout: 0.0
+  norm: none
+  num_classes: 2
+splits_path: data/splits/hotel_splits.json
+seed: 1337
+batch_size: 1024
+num_workers: 0
+val_every_steps: 100
+threshold_val_loss: 0.50
+device: mps
+part1_ro:
+  last_k_layers: 1
+  max_func_evals: 2000
+  step_scale: 0.02
+  perturbation: gaussian
+  bounds: null
+  rhc: {restarts: 2, plateau: 200, step_cooling: 0.98}
+  sa: {init_temp: 1.0, cooling: 0.995}
+  ga: {population: 30, elite: 1, tournament_k: 3, crossover_rate: 0.6, mutation_rate: 0.1, generations: 80}
+part2_ablate:
+  gradient_eval_budget: 10000
+  lrs: [0.001, 0.002, 0.005]
+  momentums: [0.9]
+  betas1: [0.9, 0.99]
+  betas2: [0.99, 0.999]
+  seeds: [1, 2]
+part3_reg:
+  l2_lambda_grid: [0.0, 1e-5, 1e-4]
+  early_stopping: {patience: 5, min_delta: 1e-4}
+  dropout: {placements: [after_fc0, after_fc1], rates: [0.1, 0.2]}
+  label_smoothing: [0.0, 0.05]
+  input_noise_std: [0.0, 0.01]
+part4:
+  ro_budget_ratio: 0.10
+  interaction_trials: 3

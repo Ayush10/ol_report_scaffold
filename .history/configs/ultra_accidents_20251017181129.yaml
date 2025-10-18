@@ -1,0 +1,46 @@
+dataset: accidents
+task: classification
+target: Severity
+csv_path: data/raw/US_Accidents_1M_sample.csv
+model:
+  name: TabularNet
+  numeric_cols:
+  categorical_cols: [Weather_Condition, Wind_Direction, Sunrise_Sunset, Civil_Twilight]
+  cat_bucket_sizes: 64
+  hidden_sizes: [128, 64]
+  activation: relu
+  dropout: 0.0
+  norm: none
+  num_classes: 4
+splits_path: data/splits/accidents_splits.json
+seed: 1337
+batch_size: 2048
+num_workers: 0
+val_every_steps: 200
+threshold_val_loss: 1.20
+device: mps
+part1_ro:
+  last_k_layers: 1
+  max_func_evals: 250
+  step_scale: 0.01
+  perturbation: gaussian
+  bounds: null
+  rhc: {restarts: 1, plateau: 100, step_cooling: 0.98}
+  sa:  {init_temp: 1.0, cooling: 0.996}
+  ga:  {population: 20, elite: 1, tournament_k: 3, crossover_rate: 0.6, mutation_rate: 0.1, generations: 40}
+part2_ablate:
+  gradient_eval_budget: 120
+  lrs: [0.0007, 0.0015]
+  momentums: [0.85]
+  betas1: [0.9, 0.99]
+  betas2: [0.99, 0.999]
+  seeds: [1]
+part3_reg:
+  l2_lambda_grid: [0.0, 1e-5]
+  early_stopping: {patience: 2, min_delta: 1e-4}
+  dropout: {placements: [after_fc0, after_fc1], rates: [0.05]}
+  label_smoothing: [0.0, 0.05]
+  input_noise_std: [0.0]
+part4:
+  ro_budget_ratio: 0.05
+  interaction_trials: 1

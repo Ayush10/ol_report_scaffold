@@ -1,0 +1,173 @@
+# ===========================================
+# Python Virtual Environment
+# ===========================================
+# Entire virtual environment directory
+olreport/
+
+# ===========================================
+# Python Cache and Compiled Files
+# ===========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===========================================
+# PyTorch Model Files (Large Binary Files)
+# ===========================================
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+
+# ===========================================
+# Temporary and Log Files
+# ===========================================
+*.log
+*.tmp
+*.temp
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+
+# ===========================================
+# IDE and Editor Files
+# ===========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ===========================================
+# Jupyter Notebook Checkpoints
+# ===========================================
+.ipynb_checkpoints/
+
+# ===========================================
+# Data Files (Large CSV files)
+# ===========================================
+# Keep data/splits/ but ignore large raw data files
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.parquet
+data/raw/*.h5
+data/raw/*.hdf5
+
+# ===========================================
+# Archive Files
+# ===========================================
+*.zip
+*.tar.gz
+*.tar.bz2
+*.rar
+*.7z
+
+# ===========================================
+# Assignment Verification Files
+# ===========================================
+assignment_verification_*.zip
+ultra_results_for_chatgpt.zip
+create_assignment_verification_zip.py
+analyze_completion.py
+
+# ===========================================
+# Temporary Scripts and Files
+# ===========================================
+fixed_ultra_script.sh
+*.sh.bak
+*.py.bak
+
+# ===========================================
+# Runtime Estimation Files (Keep system_info.json)
+# ===========================================
+*_runtime_estimate.json
+time_probe_summary.json
+
+# ===========================================
+# Keep Important Directories and Files
+# ===========================================
+# Explicitly keep results folders
+!results/
+!results/*/
+!results/*/*/
+!results/*/*/*/
+
+# Keep source code
+!src/
+!src/*/
+!src/*/*/
+!src/*/*/*/
+
+# Keep configuration files
+!configs/
+!configs/*.yaml
+
+# Keep scripts
+!scripts/
+!scripts/*.py
+
+# Keep documentation
+!docs/
+!docs/*.md
+!*.md
+
+# Keep requirements
+!requirements.txt
+
+# Keep data splits
+!data/splits/
+!data/splits/*.json
+
+# ===========================================
+# Environment Variables
+# ===========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===========================================
+# Coverage Reports
+# ===========================================
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# ===========================================
+# Profiling
+# ===========================================
+.prof

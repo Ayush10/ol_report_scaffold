@@ -1,0 +1,45 @@
+{
+  "adam_hparams": {
+    "lr": 0.0005,
+    "beta1": 0.9,
+    "beta2": 0.999
+  },
+  "baseline": {
+    "best_val": 3.44741692970274e-05,
+    "test_metrics": {
+      "acc": 1.0,
+      "f1_macro": 1.0,
+      "auroc_ovr": NaN
+    },
+    "steps": 1400,
+    "wall_clock_sec": 76.83069610595703
+  },
+  "best_single": {
+    "name": "none",
+    "res": {
+      "best_val": 3.44741692970274e-05,
+      "test_metrics": {
+        "acc": 1.0,
+        "f1_macro": 1.0,
+        "auroc_ovr": NaN
+      },
+      "steps": 1400,
+      "wall_clock_sec": 76.83069610595703
+    }
+  },
+  "best_combo": {
+    "regs": {
+      "l2_lambda": 0.0
+    },
+    "res": {
+      "best_val": 9.914144660190989e-05,
+      "test_metrics": {
+        "acc": 1.0,
+        "f1_macro": 1.0,
+        "auroc_ovr": NaN
+      },
+      "steps": 1200,
+      "wall_clock_sec": 102.07588815689087
+    }
+  }
+}

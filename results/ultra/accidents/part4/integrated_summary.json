@@ -1,0 +1,15 @@
+{
+  "adam_hparams": {
+    "lr": 0.0007,
+    "beta1": 0.99,
+    "beta2": 0.999
+  },
+  "best_ro_method": "ga",
+  "best_ro_val": 0.6041961085796356,
+  "test_metrics": {
+    "acc": 0.79658,
+    "f1_macro": 0.22169343975776196,
+    "auroc_ovr": 0.5987843375111016
+  },
+  "ro_func_evals": 12
+}
